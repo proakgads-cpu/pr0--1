@@ -1,549 +1,345 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#11101b">
-  <meta name="description" content="Learn stock market basics, chart concepts and risk awareness through educational content from Pro Trading Expert.">
-  <title>Pro Trading Expert | Stock Market Education</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#11101b">
+<meta name="description" content="Stock market basics and financial awareness from Pro Trading Expert.">
+<title>Pro Trading Expert | Stock Market Education</title>
 
-  <!-- Meta Pixel Code -->
-  <script>
-  !function(f,b,e,v,n,t,s)
-  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-  n.queue=[];t=b.createElement(e);t.async=!0;
-  t.src=v;s=b.getElementsByTagName(e)[0];
-  s.parentNode.insertBefore(t,s)}(window, document,'script',
-  'https://connect.facebook.net/en_US/fbevents.js');
-  fbq('init', '2686281928463867');
-  fbq('track', 'PageView');
-  </script>
-  <noscript>
-    <img height="1" width="1" style="display:none"
-      src="https://www.facebook.com/tr?id=2686281928463867&ev=PageView&noscript=1"
-      alt="">
-  </noscript>
-  <!-- End Meta Pixel Code -->
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '2686281928463867');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=2686281928463867&ev=PageView&noscript=1"
+alt=""></noscript>
+<!-- End Meta Pixel Code -->
 
-  <style>
-    :root {
-      color-scheme: dark;
-      --bg: #11101b;
-      --text: #f8f6ff;
-      --muted: #c0bdce;
-      --accent: #e6bd75;
-      --line: rgba(255,255,255,.13);
-    }
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#11101b;
+  --text:#f8f6ff;
+  --muted:#c0bdce;
+  --accent:#e6bd75;
+  --line:rgba(255,255,255,.13)
+}
+*{box-sizing:border-box}
+html,body{
+  width:100%;min-height:100%;margin:0;
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  background:var(--bg);color:var(--text)
+}
+body{
+  min-height:100svh;min-height:100dvh;
+  background:
+    radial-gradient(ellipse at 8% 9%,rgba(135,90,196,.24),transparent 38%),
+    radial-gradient(ellipse at 96% 91%,rgba(230,189,117,.15),transparent 40%),
+    linear-gradient(145deg,#11101b,#1b1728 55%,#12111c)
+}
+.page{
+  width:100%;min-height:100svh;min-height:100dvh;
+  display:grid;place-items:center;
+  padding:max(12px,env(safe-area-inset-top)) 14px max(12px,env(safe-area-inset-bottom))
+}
+.card{
+  position:relative;isolation:isolate;overflow:hidden;
+  width:min(100%,490px);
+  min-height:calc(100svh - 24px);
+  min-height:calc(100dvh - max(24px,env(safe-area-inset-top)) - max(24px,env(safe-area-inset-bottom)));
+  display:flex;flex-direction:column;justify-content:center;
+  padding:clamp(20px,4vh,34px) clamp(18px,5vw,32px);
+  border:1px solid rgba(230,189,117,.24);border-radius:30px;
+  background:linear-gradient(150deg,rgba(35,29,48,.98),rgba(19,18,29,.98));
+  box-shadow:0 24px 80px rgba(0,0,0,.42),0 0 48px rgba(153,112,203,.09),inset 0 1px 0 rgba(255,255,255,.07)
+}
+.card:before,.card:after{
+  content:"";position:absolute;z-index:-1;width:220px;height:220px;
+  border-radius:50%;filter:blur(42px);pointer-events:none
+}
+.card:before{
+  top:-150px;left:50%;transform:translateX(-50%);background:rgba(161,111,207,.2)
+}
+.card:after{right:-165px;bottom:-165px;background:rgba(230,189,117,.12)}
+.content{
+  display:flex;flex-direction:column;align-items:center;
+  gap:clamp(9px,1.55vh,14px);text-align:center
+}
+.brand-mark{
+  width:clamp(78px,21vw,104px);aspect-ratio:1;
+  display:grid;place-items:center;overflow:hidden;
+  border:3px solid rgba(230,189,117,.88);border-radius:50%;
+  background:linear-gradient(145deg,#342642,#1c1b2b);
+  box-shadow:0 0 0 7px rgba(230,189,117,.07),0 0 34px rgba(230,189,117,.2);
+  color:var(--accent);font-size:27px;font-weight:950
+}
+.brand-mark img{width:100%;height:100%;display:block;object-fit:cover}
+.eyebrow{
+  margin:0;color:var(--accent);font-size:10px;font-weight:850;
+  letter-spacing:.2em;text-transform:uppercase
+}
 
-    * { box-sizing: border-box; }
-
-    html, body {
-      width: 100%;
-      min-height: 100%;
-      margin: 0;
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system,
-        "Segoe UI", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-    }
-
-    body {
-      min-height: 100svh;
-      min-height: 100dvh;
-      background:
-        radial-gradient(ellipse at 8% 9%, rgba(135,90,196,.24), transparent 38%),
-        radial-gradient(ellipse at 96% 91%, rgba(230,189,117,.15), transparent 40%),
-        linear-gradient(145deg, #11101b, #1b1728 55%, #12111c);
-    }
-
-    .page {
-      width: 100%;
-      min-height: 100svh;
-      min-height: 100dvh;
-      display: grid;
-      place-items: center;
-      padding:
-        max(12px, env(safe-area-inset-top))
-        14px
-        max(12px, env(safe-area-inset-bottom));
-    }
-
-    .card {
-      position: relative;
-      isolation: isolate;
-      overflow: hidden;
-      width: min(100%, 490px);
-      min-height: calc(100svh - 24px);
-      min-height: calc(
-        100dvh - max(24px, env(safe-area-inset-top))
-        - max(24px, env(safe-area-inset-bottom))
-      );
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: clamp(20px, 4vh, 34px) clamp(18px, 5vw, 32px);
-      border: 1px solid rgba(230,189,117,.24);
-      border-radius: 30px;
-      background: linear-gradient(150deg, rgba(35,29,48,.98), rgba(19,18,29,.98));
-      box-shadow:
-        0 24px 80px rgba(0,0,0,.42),
-        0 0 48px rgba(153,112,203,.09),
-        inset 0 1px 0 rgba(255,255,255,.07);
-    }
-
-    .card::before,
-    .card::after {
-      content: "";
-      position: absolute;
-      z-index: -1;
-      width: 220px;
-      height: 220px;
-      border-radius: 50%;
-      filter: blur(42px);
-      pointer-events: none;
-    }
-
-    .card::before {
-      top: -150px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: rgba(161,111,207,.2);
-    }
-
-    .card::after {
-      right: -165px;
-      bottom: -165px;
-      background: rgba(230,189,117,.12);
-    }
-
-    .content {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: clamp(9px, 1.55vh, 14px);
-      text-align: center;
-    }
-
-    .brand-mark {
-      width: clamp(78px, 21vw, 104px);
-      aspect-ratio: 1;
-      display: grid;
-      place-items: center;
-      overflow: hidden;
-      border: 3px solid rgba(230,189,117,.88);
-      border-radius: 50%;
-      background: linear-gradient(145deg, #342642, #1c1b2b);
-      box-shadow:
-        0 0 0 7px rgba(230,189,117,.07),
-        0 0 34px rgba(230,189,117,.2);
-      color: var(--accent);
-      font-size: 27px;
-      font-weight: 950;
-    }
-
-    .brand-mark img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .eyebrow {
-      margin: 0;
-      color: var(--accent);
-      font-size: 10px;
-      font-weight: 850;
-      letter-spacing: .2em;
-      text-transform: uppercase;
-    }
-
-    h1 {
-      max-width: 100%;
-      margin: 0;
-      font-size: clamp(37px, 9vw, 52px);
-      font-weight: 950;
-      line-height: .97;
-      letter-spacing: -.06em;
-      text-wrap: balance;
-      text-shadow: 0 5px 28px rgba(0,0,0,.26);
-    }
-
-    h1 .title-main {
-      display: block;
-      color: #f8f6ff;
-    }
-
-    h1 .title-accent {
-      display: block;
-      margin-top: 3px;
-      color: var(--accent);
-      text-shadow: 0 0 28px rgba(230,189,117,.2);
-    }
-
-    .intro {
-      max-width: 38ch;
-      margin: 0;
-      color: var(--muted);
-      font-size: clamp(13px, 3.7vw, 15px);
-      line-height: 1.48;
-    }
-
-    .learn-box {
-      width: 100%;
-      padding: 12px 14px;
-      border: 1px solid rgba(230,189,117,.18);
-      border-radius: 16px;
-      background: rgba(230,189,117,.055);
-      color: #dcd8e5;
-      font-size: 12px;
-      line-height: 1.45;
-    }
-
-    .learn-box strong {
-      display: block;
-      margin-bottom: 3px;
-      color: #fff9ed;
-      font-size: 13px;
-      font-weight: 850;
-    }
-
-    .topics {
-      width: 100%;
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px;
-    }
-
-    .topic {
-      min-height: 61px;
-      padding: 8px 5px;
-      display: grid;
-      align-content: center;
-      gap: 5px;
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      background: rgba(255,255,255,.045);
-      color: #eeeaf5;
-      font-size: 10px;
-      font-weight: 650;
-      line-height: 1.2;
-    }
-
-    .topic b {
-      color: var(--accent);
-      font-size: 15px;
-      font-weight: 900;
-      line-height: 1;
-    }
-
-    .cta {
-      width: 100%;
-      min-height: 56px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 13px 14px;
-      border: 0;
-      border-radius: 15px;
-      background: linear-gradient(100deg, #f0cf91, #d9aa60);
-      color: #21182a;
-      font-size: clamp(12px, 3.6vw, 14px);
-      font-weight: 950;
-      letter-spacing: .025em;
-      text-decoration: none;
-      box-shadow:
-        0 12px 28px rgba(202,157,88,.2),
-        inset 0 1px 0 rgba(255,255,255,.45);
-      -webkit-tap-highlight-color: transparent;
-      transition: transform .15s ease, filter .15s ease;
-    }
-
-    .cta:active {
-      transform: scale(.98);
-      filter: brightness(.96);
-    }
-
-    .timer {
-      margin: -3px 0 0;
-      color: #aaa5b7;
-      font-size: 11px;
-      line-height: 1.4;
-    }
-
-    .timer strong {
-      color: #f3e5ca;
-      font-size: 14px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .disclaimer {
-      max-width: 42ch;
-      margin: 0;
-      color: #a7a2b2;
-      font-size: 9px;
-      line-height: 1.4;
-    }
-
-    .legal-links {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 8px 18px;
-    }
-
-    .legal-links button {
-      padding: 3px 0;
-      border: 0;
-      background: none;
-      color: #c7c1d0;
-      font: inherit;
-      font-size: 10px;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-      cursor: pointer;
-    }
-
-    .modal {
-      position: fixed;
-      inset: 0;
-      z-index: 5;
-      display: grid;
-      place-items: center;
-      padding: 18px;
-      background: rgba(6,5,10,.84);
-      backdrop-filter: blur(8px);
-    }
-
-    .modal[hidden] { display: none; }
-
-    .modal-card {
-      width: min(100%, 480px);
-      max-height: min(78svh, 620px);
-      overflow: auto;
-      padding: 20px;
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      background: #211d2d;
-      text-align: left;
-      box-shadow: 0 22px 70px rgba(0,0,0,.45);
-    }
-
-    .modal-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 10px;
-    }
-
-    .modal h2 { margin: 0; font-size: 20px; }
-
-    .modal p,
-    .modal li {
-      color: #d0cad8;
-      font-size: 13px;
-      line-height: 1.55;
-    }
-
-    .modal p { margin: 10px 0; }
-    .modal ul { padding-left: 20px; }
-
-    .close {
-      width: 36px;
-      height: 36px;
-      flex: 0 0 auto;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      background: rgba(255,255,255,.06);
-      color: white;
-      font-size: 20px;
-      cursor: pointer;
-    }
-
-    @media (max-height: 720px) {
-      .card { padding-top: 13px; padding-bottom: 13px; }
-      .content { gap: 7px; }
-      .brand-mark { width: 68px; }
-      h1 { font-size: clamp(33px, 8vw, 42px); }
-      .learn-box { padding: 9px 11px; }
-      .topic { min-height: 52px; }
-      .cta { min-height: 49px; }
-      .intro { font-size: 12px; }
-    }
-
-    @media (max-width: 350px) {
-      .page { padding-right: 10px; padding-left: 10px; }
-      .card {
-        padding-right: 14px;
-        padding-left: 14px;
-        border-radius: 24px;
-      }
-      .topic { font-size: 9px; }
-    }
-  </style>
+/* Updated bold, stylish headline */
+h1{
+  max-width:100%;margin:0;
+  font-size:clamp(39px,10vw,56px);
+  font-weight:1000;line-height:.88;
+  letter-spacing:-.075em;text-transform:uppercase;
+  text-wrap:balance;
+  filter:drop-shadow(0 8px 22px rgba(0,0,0,.32))
+}
+h1 .title-main{
+  display:block;color:#fff;
+  -webkit-text-stroke:.4px rgba(255,255,255,.28)
+}
+h1 .title-accent{
+  position:relative;display:inline-block;
+  margin-top:7px;padding:0 5px 8px;
+  color:var(--accent);
+  background:linear-gradient(180deg,#fff0c9 0%,#e8bd75 48%,#c99045 100%);
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;
+  text-shadow:0 0 26px rgba(230,189,117,.18)
+}
+h1 .title-accent:after{
+  content:"";position:absolute;left:12%;right:12%;bottom:0;height:3px;
+  border-radius:4px;
+  background:linear-gradient(90deg,transparent,#e6bd75,transparent);
+  box-shadow:0 0 14px rgba(230,189,117,.38)
+}
+.intro{
+  max-width:38ch;margin:0;color:var(--muted);
+  font-size:clamp(13px,3.7vw,15px);line-height:1.48
+}
+.learn-box{
+  width:100%;padding:12px 14px;
+  border:1px solid rgba(230,189,117,.18);border-radius:16px;
+  background:rgba(230,189,117,.055);color:#dcd8e5;
+  font-size:12px;line-height:1.45
+}
+.learn-box strong{
+  display:block;margin-bottom:3px;color:#fff9ed;font-size:13px;font-weight:850
+}
+.topics{
+  width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px
+}
+.topic{
+  min-height:61px;padding:8px 5px;display:grid;align-content:center;gap:5px;
+  border:1px solid var(--line);border-radius:14px;
+  background:rgba(255,255,255,.045);color:#eeeaf5;
+  font-size:10px;font-weight:650;line-height:1.2
+}
+.topic b{color:var(--accent);font-size:15px;font-weight:900;line-height:1}
+.cta{
+  width:100%;min-height:56px;display:inline-flex;align-items:center;justify-content:center;
+  gap:8px;padding:13px 14px;border:0;border-radius:15px;
+  background:linear-gradient(100deg,#f0cf91,#d9aa60);color:#21182a;
+  font-size:clamp(12px,3.6vw,14px);font-weight:950;letter-spacing:.025em;
+  text-decoration:none;
+  box-shadow:0 12px 28px rgba(202,157,88,.2),inset 0 1px 0 rgba(255,255,255,.45);
+  -webkit-tap-highlight-color:transparent;transition:transform .15s ease,filter .15s ease
+}
+.cta:active{transform:scale(.98);filter:brightness(.96)}
+.timer{margin:-3px 0 0;color:#aaa5b7;font-size:11px;line-height:1.4}
+.timer strong{color:#f3e5ca;font-size:14px;font-variant-numeric:tabular-nums}
+.disclaimer{max-width:42ch;margin:0;color:#a7a2b2;font-size:9px;line-height:1.4}
+.legal-links{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 18px}
+.legal-links button{
+  padding:3px 0;border:0;background:none;color:#c7c1d0;
+  font:inherit;font-size:10px;text-decoration:underline;
+  text-underline-offset:3px;cursor:pointer
+}
+.modal{
+  position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:18px;
+  background:rgba(6,5,10,.84);backdrop-filter:blur(8px)
+}
+.modal[hidden]{display:none}
+.modal-card{
+  width:min(100%,480px);max-height:min(78svh,620px);overflow:auto;
+  padding:20px;border:1px solid var(--line);border-radius:18px;
+  background:#211d2d;text-align:left;box-shadow:0 22px 70px rgba(0,0,0,.45)
+}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.modal h2{margin:0;font-size:20px}
+.modal p,.modal li{color:#d0cad8;font-size:13px;line-height:1.55}
+.modal p{margin:10px 0}
+.modal ul{padding-left:20px}
+.close{
+  width:36px;height:36px;flex:0 0 auto;border:1px solid var(--line);
+  border-radius:10px;background:rgba(255,255,255,.06);color:#fff;font-size:20px;cursor:pointer
+}
+@media(max-height:720px){
+  .card{padding-top:13px;padding-bottom:13px}
+  .content{gap:7px}
+  .brand-mark{width:68px}
+  h1{font-size:clamp(35px,8.5vw,46px)}
+  .learn-box{padding:9px 11px}
+  .topic{min-height:52px}
+  .cta{min-height:49px}
+  .intro{font-size:12px}
+}
+@media(max-width:350px){
+  .page{padding-left:10px;padding-right:10px}
+  .card{padding-left:14px;padding-right:14px;border-radius:24px}
+  .topic{font-size:9px}
+}
+</style>
 </head>
 
 <body>
-  <main class="page">
-    <section class="card content" aria-labelledby="page-title">
-      <div class="brand-mark">
-        <img
-          src="pro.jpg"
-          alt="Pro Trading Expert logo"
-          onerror="this.style.display='none'; this.parentElement.textContent='PT';"
-        >
-      </div>
+<main class="page">
+  <section class="card content" aria-labelledby="page-title">
+    <div class="brand-mark">
+      <img src="pro.jpg" alt="Pro Trading Expert logo"
+        onerror="this.style.display='none';this.parentElement.textContent='PT';">
+    </div>
 
-      <p class="eyebrow">Learn • Practice • Stay Aware</p>
+    <p class="eyebrow">Learn • Practice • Stay Aware</p>
 
-      <h1 id="page-title">
-        <span class="title-main">Pro Trading</span>
-        <span class="title-accent">Expert</span>
-      </h1>
+    <h1 id="page-title">
+      <span class="title-main">Pro Trading</span>
+      <span class="title-accent">Expert</span>
+    </h1>
 
-      <p class="intro">
-        Explore stock market basics and financial awareness through
-        straightforward educational content for learners across India.
-      </p>
+    <p class="intro">
+      Explore stock market basics and financial awareness through
+      straightforward educational content for learners across India.
+    </p>
 
-      <div class="learn-box">
-        <strong>Build your market knowledge step by step</strong>
-        Learn common market terms, basic chart concepts, and why planning
-        and risk awareness matter.
-      </div>
+    <div class="learn-box">
+      <strong>Build your market knowledge step by step</strong>
+      Learn common market terms, basic chart concepts, and why planning
+      and risk awareness matter.
+    </div>
 
-      <div class="topics" aria-label="Learning topics">
-        <div class="topic"><b>01</b><span>Market Basics</span></div>
-        <div class="topic"><b>02</b><span>Chart Concepts</span></div>
-        <div class="topic"><b>03</b><span>Risk Awareness</span></div>
-      </div>
+    <div class="topics" aria-label="Learning topics">
+      <div class="topic"><b>01</b><span>Market Basics</span></div>
+      <div class="topic"><b>02</b><span>Chart Concepts</span></div>
+      <div class="topic"><b>03</b><span>Risk Awareness</span></div>
+    </div>
 
-      <a
-        class="cta"
-        id="joinButton"
-        href="https://t.me/+Vk0JfVlu90s5NGU9"
-        target="_blank"
-        rel="noopener noreferrer">
-        JOIN FREE TELEGRAM CHANNEL <span aria-hidden="true">↗</span>
-      </a>
+    <a class="cta" id="joinButton"
+       href="https://t.me/+Vk0JfVlu90s5NGU9"
+       target="_blank" rel="noopener noreferrer">
+      JOIN FREE TELEGRAM CHANNEL <span aria-hidden="true">↗</span>
+    </a>
 
-      <p class="timer" aria-live="polite">
-        Telegram par redirect ho raha hai <strong id="countdown">5</strong> sec mein
-      </p>
+    <p class="timer" aria-live="polite">
+      Telegram par redirect ho raha hai <strong id="countdown">5</strong> sec mein
+    </p>
 
-      <p class="disclaimer">
-        Educational content only; not investment advice or a recommendation.
-        Markets involve risk. Make independent, informed decisions.
-      </p>
+    <p class="disclaimer">
+      Educational content only; not investment advice or a recommendation.
+      Markets involve risk. Make independent, informed decisions.
+    </p>
 
-      <nav class="legal-links" aria-label="Legal information">
-        <button type="button" data-open="privacy">Privacy Policy</button>
-        <button type="button" data-open="terms">Terms</button>
-        <button type="button" data-open="disclaimer">Disclaimer</button>
-      </nav>
-    </section>
-  </main>
+    <nav class="legal-links" aria-label="Legal information">
+      <button type="button" data-open="privacy">Privacy Policy</button>
+      <button type="button" data-open="terms">Terms</button>
+      <button type="button" data-open="disclaimer">Disclaimer</button>
+    </nav>
+  </section>
+</main>
 
-  <div
-    class="modal"
-    id="legalModal"
-    hidden
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="modalTitle">
-    <section class="modal-card">
-      <div class="modal-head">
-        <h2 id="modalTitle">Information</h2>
-        <button class="close" type="button" aria-label="Close">×</button>
-      </div>
-      <div id="modalBody"></div>
-    </section>
-  </div>
+<div class="modal" id="legalModal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <section class="modal-card">
+    <div class="modal-head">
+      <h2 id="modalTitle">Information</h2>
+      <button class="close" type="button" aria-label="Close">×</button>
+    </div>
+    <div id="modalBody"></div>
+  </section>
+</div>
 
-  <script>
-    const telegramURL = "https://t.me/+Vk0JfVlu90s5NGU9";
-    const joinButton = document.getElementById("joinButton");
-    const countdown = document.getElementById("countdown");
+<script>
+const telegramURL = "https://t.me/+Vk0JfVlu90s5NGU9";
+const joinButton = document.getElementById("joinButton");
+const countdown = document.getElementById("countdown");
 
-    // Subscribe event sirf CTA click par fire hota hai.
-    joinButton.addEventListener("click", function () {
-      if (typeof window.fbq === "function") {
-        window.fbq("track", "Subscribe");
-      }
-    });
+// Subscribe event sirf CTA click par fire hota hai.
+joinButton.addEventListener("click", function () {
+  if (typeof window.fbq === "function") {
+    window.fbq("track", "Subscribe");
+  }
+});
 
-    // 5-second auto redirect; timeout par koi event fire nahi hota.
-    let secondsLeft = 5;
-    const redirectTimer = window.setInterval(function () {
-      secondsLeft -= 1;
-      countdown.textContent = String(Math.max(secondsLeft, 0));
+// 5-second auto redirect; timeout par koi event nahi fire hota.
+let secondsLeft = 5;
+const redirectTimer = window.setInterval(function () {
+  secondsLeft -= 1;
+  countdown.textContent = String(Math.max(secondsLeft, 0));
 
-      if (secondsLeft <= 0) {
-        window.clearInterval(redirectTimer);
-        window.location.href = telegramURL;
-      }
-    }, 1000);
+  if (secondsLeft <= 0) {
+    window.clearInterval(redirectTimer);
+    window.location.href = telegramURL;
+  }
+}, 1000);
 
-    const legalContent = {
-      privacy: {
-        title: "Privacy Policy",
-        html: `
-          <p>Pro Trading Expert provides general educational information. This page does not ask for sensitive personal or financial details.</p>
-          <p>The Meta Pixel may collect page and interaction data under its configured settings and Meta’s policies. Telegram is a separate service; its own privacy policy applies after you open it.</p>
-          <p>Avoid sharing passwords, OTPs, bank details, or other sensitive information in public groups.</p>
-        `
-      },
-      terms: {
-        title: "Terms of Use",
-        html: `
-          <p>Content shared through this page and its linked community is for general educational and informational purposes.</p>
-          <ul>
-            <li>Verify information independently and use it at your own discretion.</li>
-            <li>No financial outcome or specific market result is promised.</li>
-            <li>Community content is not personalised financial advice.</li>
-            <li>Telegram access is subject to Telegram’s terms and the channel administrator’s rules.</li>
-          </ul>
-        `
-      },
-      disclaimer: {
-        title: "Disclaimer",
-        html: `
-          <p>Stock markets and financial instruments involve risk, including possible loss of capital. Past performance does not guarantee future results.</p>
-          <p>Pro Trading Expert shares general educational content only. Nothing here is a recommendation to buy, sell, or hold any security.</p>
-          <p>Consider your circumstances and consult a suitably qualified professional before making financial decisions.</p>
-        `
-      }
-    };
+const legalContent = {
+  privacy: {
+    title: "Privacy Policy",
+    html: `
+      <p>Pro Trading Expert provides general educational information. This page does not ask for sensitive personal or financial details.</p>
+      <p>The Meta Pixel may collect page and interaction data under its configured settings and Meta’s policies. Telegram is a separate service; its own privacy policy applies after you open it.</p>
+      <p>Avoid sharing passwords, OTPs, bank details, or other sensitive information in public groups.</p>
+    `
+  },
+  terms: {
+    title: "Terms of Use",
+    html: `
+      <p>Content shared through this page and its linked community is for general educational and informational purposes.</p>
+      <ul>
+        <li>Verify information independently and use it at your own discretion.</li>
+        <li>No financial outcome or specific market result is promised.</li>
+        <li>Community content is not personalised financial advice.</li>
+        <li>Telegram access is subject to Telegram’s terms and the channel administrator’s rules.</li>
+      </ul>
+    `
+  },
+  disclaimer: {
+    title: "Disclaimer",
+    html: `
+      <p>Stock markets and financial instruments involve risk, including possible loss of capital. Past performance does not guarantee future results.</p>
+      <p>Pro Trading Expert shares general educational content only. Nothing here is a recommendation to buy, sell, or hold any security.</p>
+      <p>Consider your circumstances and consult a suitably qualified professional before making financial decisions.</p>
+    `
+  }
+};
 
-    const modal = document.getElementById("legalModal");
-    const modalTitle = document.getElementById("modalTitle");
-    const modalBody = document.getElementById("modalBody");
+const modal = document.getElementById("legalModal");
+const modalTitle = document.getElementById("modalTitle");
+const modalBody = document.getElementById("modalBody");
 
-    document.querySelectorAll("[data-open]").forEach(function (button) {
-      button.addEventListener("click", function () {
-        const section = legalContent[button.dataset.open];
-        modalTitle.textContent = section.title;
-        modalBody.innerHTML = section.html;
-        modal.hidden = false;
-      });
-    });
+document.querySelectorAll("[data-open]").forEach(function (button) {
+  button.addEventListener("click", function () {
+    const section = legalContent[button.dataset.open];
+    modalTitle.textContent = section.title;
+    modalBody.innerHTML = section.html;
+    modal.hidden = false;
+  });
+});
 
-    function closeModal() {
-      modal.hidden = true;
-    }
+function closeModal() {
+  modal.hidden = true;
+}
 
-    modal.querySelector(".close").addEventListener("click", closeModal);
-
-    modal.addEventListener("click", function (event) {
-      if (event.target === modal) closeModal();
-    });
-
-    document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape" && !modal.hidden) closeModal();
-    });
-  </script>
+modal.querySelector(".close").addEventListener("click", closeModal);
+modal.addEventListener("click", function (event) {
+  if (event.target === modal) closeModal();
+});
+document.addEventListener("keydown", function (event) {
+  if (event.key === "Escape" && !modal.hidden) closeModal();
+});
+</script>
 </body>
 </html>
